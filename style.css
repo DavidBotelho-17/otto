@@ -1,0 +1,140 @@
+:root {
+  --ink: #0B0B0C;
+  --graphite: #17161A;
+  --graphite-2: #201F23;
+  --gold: #C6A15B;
+  --gold-deep: #8C6A3F;
+  --bone: #F3EFE7;
+  --muted: #9C9892;
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--ink);
+  color: var(--bone);
+  font-family: 'Manrope', sans-serif;
+}
+
+.font-display {
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.text-gold {
+  color: var(--gold);
+}
+
+.bg-gold {
+  background: var(--gold);
+}
+
+.border-gold {
+  border-color: var(--gold);
+}
+
+.bg-graphite {
+  background: var(--graphite);
+}
+
+.bg-graphite-2 {
+  background: var(--graphite-2);
+}
+
+.text-muted {
+  color: var(--muted);
+}
+
+/* Faixa estilo barbeiro */
+.barber-stripe {
+  height: 10px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--gold) 0px, var(--gold) 14px,
+    transparent 14px, transparent 28px,
+    var(--bone) 28px, var(--bone) 42px,
+    transparent 42px, transparent 56px
+  );
+  opacity: 0.9;
+}
+
+/* Cartão de serviço estilo "comanda" */
+.ticket-card {
+  background: var(--graphite);
+  border: 1px solid rgba(198, 161, 91, 0.25);
+  position: relative;
+  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.ticket-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-image: linear-gradient(to right, rgba(198, 161, 91, 0.5) 50%, transparent 50%);
+  background-size: 12px 1px;
+}
+
+.ticket-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold);
+  background: var(--graphite-2);
+}
+
+.ticket-card.selected {
+  border-color: var(--gold);
+  background: var(--graphite-2);
+  box-shadow: 0 0 0 1px var(--gold), 0 12px 30px -12px rgba(198, 161, 91, 0.35);
+}
+
+.price-badge {
+  border: 1px solid var(--gold);
+  color: var(--gold);
+}
+
+.emblem {
+  width: 180px;
+  height: 180px;
+  border-radius: 9999px;
+  border: 1px solid rgba(198, 161, 91, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.emblem::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(198, 161, 91, 0.55);
+  border-radius: 9999px;
+}
+
+input[type="text"],
+select {
+  background: var(--graphite-2);
+  border: 1px solid rgba(198, 161, 91, 0.3);
+  color: var(--bone);
+}
+
+input[type="text"]:focus,
+select:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(198, 161, 91, 0.18);
+}
+
+input::placeholder {
+  color: #6f6c67;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticket-card {
+    transition: none;
+  }
+}
